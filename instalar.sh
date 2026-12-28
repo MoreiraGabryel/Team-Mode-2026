@@ -7,5 +7,5 @@ for f in "$D"/claude/agents/*.md; do ln -sfn "$f" ~/.claude/agents/$(basename "$
 for s in "$D"/claude/skills/*; do ln -sfn "$s" ~/.claude/skills/$(basename "$s"); done
 for f in "$D"/opencode/agents/*.md; do ln -sfn "$f" ~/.config/opencode/agents/$(basename "$f"); done
 mkdir -p ~/.team-mode
-for f in memoria.sh trava-memoria.py; do ln -sfn "$D/$f" ~/.team-mode/$f; done
+for f in memoria.sh trava-memoria.py liberar.sh; do ln -sfn "$D/$f" ~/.team-mode/$f; done
 echo "Team Mode instalado."

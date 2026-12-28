@@ -73,7 +73,7 @@ Não editar os mesmos arquivos enquanto um agente trabalha neles.
 - Lição errada ou velha: `memoria.sh listar` e `memoria.sh esquecer <agente> <linha>`. Limite de 30 por arquivo, para a memória não virar contexto inchado.
 
 ## Chamando os agentes
-- Claude: ferramenta Agent com `subagent_type` `tm-backend`, `tm-suporte` ou `tm-testes`. Eles só têm ler, editar, escrever, buscar e terminal: sem conectores nem skills, que ocupavam uns 36 mil tokens por agente antes de começar. Precisou de navegador ou conector, o orquestrador faz.
+- Claude: ferramenta Agent com `subagent_type` `tm-backend`, `tm-suporte` ou `tm-testes`. Eles só têm ler, editar, escrever, buscar e terminal: sem conectores nem skills, que ocupavam uns 36 mil tokens por agente antes de começar. Precisou de outra, ver "Ferramentas sob pedido".
 - OpenCode:
 ```
 cd <projeto> && ~/.opencode/bin/opencode run --standalone --agent tm-frontend \
@@ -82,6 +82,15 @@ cd <projeto> && ~/.opencode/bin/opencode run --standalone --agent tm-frontend \
 - `--standalone` é obrigatório: o serviço em segundo plano guarda a lista de agentes antiga. O agente já traz modelo e esforço no próprio arquivo.
 - Briefing e saídas na pasta temporária da sessão, nunca com segredos.
 - Agentes do OpenCode têm travas no próprio arquivo (sem ler `.env`; front-end e suporte sem terminal). O que eles não puderem rodar volta em PENDÊNCIAS e o orquestrador roda.
+
+## Ferramentas sob pedido
+Todo agente começa só com o básico, para começar com contexto pequeno. Se faltar algo, ele não improvisa: faz o que der e fecha com PEDIDO DE FERRAMENTA (o que precisa fazer, por quê, o que fica parado).
+O orquestrador confere se o pedido cabe no briefing e escolhe, nesta ordem:
+1. **Fazer ele mesmo** e devolver só o resultado, em arquivo. É o mais barato para uso único.
+2. **Liberar só aquilo, só nesta tarefa:** `~/.team-mode/liberar.sh claude <agente> <ferramenta>` ou `liberar.sh opencode <agente> "comando *"`. Isso cria `<agente>-liberado`; chamar com o briefing e o caminho do relatório anterior. O agente original não muda. Não conta como devolução. No Claude, chamar sempre pela ferramenta Agent, nunca por um `claude -p` à parte, para valerem as permissões desta conversa; se o `-liberado` não aparecer na lista de agentes, usar a opção 1.
+3. **Negar**, dizendo o motivo e como seguir sem.
+Ao terminar a tarefa: `liberar.sh recolher`. Se o mesmo pedido se repetir em várias tarefas, propor ao dono incluir no básico.
+Só com o sim do dono: enviar mensagem, publicar, apagar, pagar, mexer em conta ou ler dado pessoal (e-mail, Drive). Commit, push e segredos nunca são liberados.
 
 ## Contexto do projeto
 - Ao entrar em projeto com `documentos/` (ou `docs/`), o orquestrador lê antes de delegar: o índice (`documentos/README.md`), as pendências (`documentos/07-pendencias/`) e o registro de decisões (`documentos/08-registro/`); depois faz `grep` na pasta pelo tema da tarefa. Sem esses nomes: o `README.md` da pasta e o que parecer pendência ou decisão.
