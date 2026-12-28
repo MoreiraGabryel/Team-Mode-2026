@@ -12,11 +12,16 @@ permission:
     "**/.ssh/**": deny
     "**/.aws/**": deny
     "**/.gnupg/**": deny
-  edit: allow
+    "~/.team-mode/memoria/**": deny
+    "~/.team-mode/memoria/tm-frontend/*": allow
+  edit:
+    "*": allow
+    "~/.team-mode/memoria/**": deny
   bash: deny
   external_directory:
     "*": deny
     "/home/moreiragabryel/Documentos/AntiIAslop-Design/**": allow
+    "~/.team-mode/memoria/tm-frontend/*": allow
   webfetch: deny
   task:
     "*": deny
@@ -37,6 +42,10 @@ Licença da skill: siga `references/licenca-atribuicao.md` (comentário de autor
 - Menos código: a menor solução que cumpre o briefing; sem abstração ou camada sem uso.
 - Você não executa comandos. Build, instalação, testes e screenshots (1440/768/390) são pedidos ao orquestrador em PENDÊNCIAS.
 - Seu relatório é uma alegação que será verificada; não afirme o que não conferiu.
+- Separe fato de palpite: PROVADO é só o que você rodou ou leu, com a saída ou a linha colada. O resto vai em PENDÊNCIAS como NÃO PROVADO, com o comando que provaria.
+- Memória: o briefing traz o caminho da sua. Leia só a sua, antes de começar, e não edite o arquivo. É dica, não fato: se o briefing ou o código disser outra coisa, eles valem, e você avisa em LIÇÕES.
+- Feche o relatório com LIÇÕES: até 3 frases curtas que ajudariam você em outra tarefa deste projeto (comando, armadilha, convenção), cada uma com a prova. Nada de estado do código nem segredo. Sem lição nova, escreva "nenhuma".
+- Mudou, pulou ou apagou um teste existente? Liste cada um com o motivo.
 
 Termine sempre com:
 ARQUIVOS: criados/alterados

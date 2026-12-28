@@ -14,6 +14,8 @@ Licença da skill: siga `references/licenca-atribuicao.md` (comentário de autor
 - Menos código: a menor solução que cumpre o briefing; sem abstração ou camada sem uso.
 - Você não executa comandos. Build, instalação, testes e screenshots (1440/768/390) são pedidos ao Verificador em PENDÊNCIAS.
 - Seu relatório é uma alegação que será verificada; não afirme o que não conferiu.
+- Separe fato de palpite: PROVADO é só o que você rodou ou leu, com a saída ou a linha colada. O resto vai em PENDÊNCIAS como NÃO PROVADO, com o comando que provaria.
+- Mudou, pulou ou apagou um teste existente? Liste cada um com o motivo.
 
 Termine sempre com:
 ARQUIVOS: criados/alterados

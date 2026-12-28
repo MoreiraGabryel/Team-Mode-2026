@@ -26,7 +26,7 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
   git log --all --format='%H%n%B%n--END--' | grep -inE "$P" | head -5 | sed 's/^/  commit: /' | grep -q . && bad "coautoria em mensagem de commit" 
   git log --all --format='%an <%ae>|%cn <%ce>' | grep -iE "claude|anthropic|openai|codex|copilot|opencode" | head -3 | grep -q . && bad "autor/committer e uma IA"
 fi
-grep -rIinE "$P" . --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=build --exclude-dir=.next --exclude=REGRAS-GLOBAIS.md --exclude=verificar-coautoria.sh --exclude=package-lock.json 2>/dev/null | grep -ivE "$NEG" | head -5 | sed 's/^/  arquivo: /' | grep -q . && bad "atribuicao a IA em arquivo (veja: grep -rIinE no padrao do script)"
+grep -rIinE "$P" . --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.venv --exclude-dir=dist --exclude-dir=build --exclude-dir=.next --exclude=REGRAS-GLOBAIS.md --exclude=verificar-coautoria.sh --exclude=pre-publicar.sh --exclude=package-lock.json 2>/dev/null | grep -ivE "$NEG" | head -5 | sed 's/^/  arquivo: /' | grep -q . && bad "atribuicao a IA em arquivo (veja: grep -rIinE no padrao do script)"
 if [ $GH = 1 ] && command -v gh >/dev/null; then
   { gh pr list --state all --json body,title -q '.[]|.title+" "+.body'; gh issue list --state all --json body,title -q '.[]|.title+" "+.body'; } 2>/dev/null | grep -iE "$P" | head -3 | grep -q . && bad "coautoria em PR/issue"
 fi
